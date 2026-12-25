@@ -291,7 +291,7 @@ var assemblies = [
     "name": "CourseWork.Application",
     "classes": [
       { "name": "CourseWork.Application.Services.DeviceService", "rp": "CourseWork.Application_DeviceService.html", "cl": 19, "ucl": 0, "cal": 19, "tl": 40, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
-      { "name": "CourseWork.Application.Services.MeasurementService", "rp": "CourseWork.Application_MeasurementService.html", "cl": 29, "ucl": 6, "cal": 35, "tl": 64, "cb": 4, "tb": 4, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "CourseWork.Application.Services.MeasurementService", "rp": "CourseWork.Application_MeasurementService.html", "cl": 35, "ucl": 0, "cal": 35, "tl": 64, "cb": 4, "tb": 4, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "CourseWork.Application.Services.NoiseClassifier", "rp": "CourseWork.Application_NoiseClassifier.html", "cl": 15, "ucl": 0, "cal": 15, "tl": 30, "cb": 12, "tb": 12, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
     ]},
   {
@@ -299,20 +299,20 @@ var assemblies = [
     "classes": [
       { "name": "CourseWork.Core.DTOs.DeviceDto", "rp": "CourseWork.Core_DeviceDto.html", "cl": 2, "ucl": 0, "cal": 2, "tl": 8, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "CourseWork.Core.DTOs.DeviceInputDto", "rp": "CourseWork.Core_DeviceInputDto.html", "cl": 1, "ucl": 0, "cal": 1, "tl": 10, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
-      { "name": "CourseWork.Core.DTOs.NoiseMeasurementDto", "rp": "CourseWork.Core_NoiseMeasurementDto.html", "cl": 5, "ucl": 1, "cal": 6, "tl": 12, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "CourseWork.Core.DTOs.NoiseMeasurementDto", "rp": "CourseWork.Core_NoiseMeasurementDto.html", "cl": 6, "ucl": 0, "cal": 6, "tl": 12, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "CourseWork.Core.DTOs.NoiseMeasurementInputDto", "rp": "CourseWork.Core_NoiseMeasurementInputDto.html", "cl": 2, "ucl": 0, "cal": 2, "tl": 14, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
-      { "name": "CourseWork.Core.Entities.Device", "rp": "CourseWork.Core_Device.html", "cl": 0, "ucl": 2, "cal": 2, "tl": 8, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
-      { "name": "CourseWork.Core.Entities.NoiseMeasurement", "rp": "CourseWork.Core_NoiseMeasurement.html", "cl": 0, "ucl": 6, "cal": 6, "tl": 13, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "CourseWork.Core.Entities.Device", "rp": "CourseWork.Core_Device.html", "cl": 2, "ucl": 0, "cal": 2, "tl": 8, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "CourseWork.Core.Entities.NoiseMeasurement", "rp": "CourseWork.Core_NoiseMeasurement.html", "cl": 6, "ucl": 0, "cal": 6, "tl": 13, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
     ]},
   {
     "name": "CourseWork.Infrastructure",
     "classes": [
-      { "name": "CourseWork.Infrastructure.Data.ApplicationDbContext", "rp": "CourseWork.Infrastructure_ApplicationDbContext.html", "cl": 0, "ucl": 13, "cal": 13, "tl": 29, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "CourseWork.Infrastructure.Data.ApplicationDbContext", "rp": "CourseWork.Infrastructure_ApplicationDbContext.html", "cl": 13, "ucl": 0, "cal": 13, "tl": 29, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "CourseWork.Infrastructure.Mapping.MappingProfile", "rp": "CourseWork.Infrastructure_MappingProfile.html", "cl": 10, "ucl": 0, "cal": 10, "tl": 23, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "CourseWork.Infrastructure.Migrations.ApplicationDbContextModelSnapshot", "rp": "CourseWork.Infrastructure_ApplicationDbContextModelSnapshot.html", "cl": 0, "ucl": 59, "cal": 59, "tl": 83, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "CourseWork.Infrastructure.Migrations.InitialCreate", "rp": "CourseWork.Infrastructure_InitialCreate.html", "cl": 0, "ucl": 104, "cal": 104, "tl": 151, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
-      { "name": "CourseWork.Infrastructure.Repositories.DeviceRepository", "rp": "CourseWork.Infrastructure_DeviceRepository.html", "cl": 0, "ucl": 48, "cal": 48, "tl": 91, "cb": 0, "tb": 8, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
-      { "name": "CourseWork.Infrastructure.Repositories.MeasurementRepository", "rp": "CourseWork.Infrastructure_MeasurementRepository.html", "cl": 0, "ucl": 35, "cal": 35, "tl": 69, "cb": 0, "tb": 4, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "CourseWork.Infrastructure.Repositories.DeviceRepository", "rp": "CourseWork.Infrastructure_DeviceRepository.html", "cl": 48, "ucl": 0, "cal": 48, "tl": 91, "cb": 8, "tb": 8, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "CourseWork.Infrastructure.Repositories.MeasurementRepository", "rp": "CourseWork.Infrastructure_MeasurementRepository.html", "cl": 35, "ucl": 0, "cal": 35, "tl": 69, "cb": 4, "tb": 4, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
     ]},
 ];
 
