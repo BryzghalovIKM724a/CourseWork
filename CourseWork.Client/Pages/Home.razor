@@ -1,0 +1,145 @@
+﻿@page "/"
+@inject HttpClient Http
+
+<PageTitle>Вимірювання шуму</PageTitle>
+
+<h1>Нове вимірювання</h1>
+
+<div class="panels">
+    <section class="panel">
+        @if (devices == null)
+        {
+            <p>@(error ?? "Завантаження пристроїв…")</p>
+        }
+        else if (devices.Length == 0)
+        {
+            <p>Спочатку додайте пристрій.</p>
+        }
+        else
+        {
+            <EditForm Model="input" OnValidSubmit="Save" novalidate>
+                <DataAnnotationsValidator />
+
+                <fieldset disabled="@saving">
+                    <label for="device">Пристрій</label>
+
+                    <InputSelect id="device" @bind-Value="input.DeviceId">
+                        <option value="0">Оберіть пристрій</option>
+
+                        @foreach (var device in devices)
+                        {
+                            <option value="@device.Id">@device.Name</option>
+                        }
+                    </InputSelect>
+
+                    <ValidationMessage For="() => input.DeviceId" />
+
+                    <label for="level">Рівень шуму, дБ</label>
+
+                    <InputNumber id="level"
+                                 @bind-Value="input.LevelDb"
+                                 min="0"
+                                 max="140"
+                                 step="any"
+                                 placeholder="Від 0 до 140"
+                                 ParsingErrorMessage="Введіть число." />
+
+                    <ValidationMessage For="() => input.LevelDb" />
+
+                    <button type="submit">
+                        @(saving ? "Збереження…" : "Зберегти вимірювання")
+                    </button>
+                </fieldset>
+
+                @if (error != null)
+                {
+                    <p class="text-danger">@error</p>
+                }
+            </EditForm>
+        }
+    </section>
+
+    <section class="panel">
+        @if (result == null)
+        {
+            <h2>Результат</h2>
+            <p>Після збереження тут з’явиться категорія шуму.</p>
+        }
+        else
+        {
+            <h2>Останнє збережене вимірювання</h2>
+
+            <div class="reading">
+                @result.LevelDb <small>дБ</small>
+            </div>
+
+            <span class="category" data-category="@result.Category">
+                @result.Category
+            </span>
+
+            <p>@result.DeviceName</p>
+        }
+
+        <a href="history">Переглянути історію →</a>
+    </section>
+</div>
+
+@code {
+    private DeviceDto[]? devices;
+    private NoiseMeasurementInputDto input = new();
+    private NoiseMeasurementDto? result;
+    private string? error;
+    private bool saving;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            devices = await Http.GetFromJsonAsync<DeviceDto[]>(
+                "api/devices");
+        }
+        catch (HttpRequestException)
+        {
+            error = "Не вдалося завантажити пристрої.";
+        }
+    }
+
+    private async Task Save()
+    {
+        if (saving)
+        {
+            return;
+        }
+
+        saving = true;
+        error = null;
+
+        try
+        {
+            using var response = await Http.PostAsJsonAsync(
+                "api/measurements", input);
+
+            if (!response.IsSuccessStatusCode)
+            {
+                error = "Не вдалося зберегти вимірювання.";
+                return;
+            }
+
+            result = await response.Content
+                .ReadFromJsonAsync<NoiseMeasurementDto>();
+
+            input = new NoiseMeasurementInputDto
+            {
+                DeviceId = input.DeviceId
+            };
+        }
+        catch (HttpRequestException)
+        {
+            error = "Немає зв’язку із сервером.";
+        }
+        finally
+        {
+            saving = false;
+        }
+    }
+}

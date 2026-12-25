@@ -1,0 +1,31 @@
+@host = https://localhost:7170
+@deviceId = 1
+
+POST {{host}}/api/devices
+Content-Type: application/json
+
+{
+  "name": "Шумомір №1"
+}
+
+###
+
+GET {{host}}/api/devices
+
+###
+
+POST {{host}}/api/measurements
+Content-Type: application/json
+
+{
+  "levelDb": 65,
+  "deviceId": {{deviceId}}
+}
+
+###
+
+GET {{host}}/api/measurements
+
+###
+
+GET {{host}}/api/measurements?deviceId={{deviceId}}

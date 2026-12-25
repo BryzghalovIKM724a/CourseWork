@@ -1,0 +1,68 @@
+.site {
+    min-height: 100vh;
+    background: #f3f6fa;
+    color: #172d42;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.wrapper {
+    width: 92%;
+    max-width: 1000px;
+    margin: auto;
+}
+
+header {
+    background: #122d45;
+}
+
+    header .wrapper, .brand, header ::deep nav {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    header .wrapper {
+        justify-content: space-between;
+        flex-wrap: wrap;
+        padding: 15px 0;
+    }
+
+.brand {
+    font-size: 20px;
+    font-weight: 600;
+    color: white;
+    text-decoration: none;
+}
+
+    .brand span {
+        background: #78e2cd;
+        color: #122d45;
+        padding: 5px 9px;
+        border-radius: 9px;
+    }
+
+header ::deep nav a {
+    color: #e3edf6;
+    text-decoration: none;
+    padding: 9px 15px;
+    border-radius: 7px;
+}
+
+    header ::deep nav a:hover,
+    header ::deep nav a.active {
+        color: white;
+        background: #2a4b65;
+    }
+
+main {
+    padding: 36px 0;
+}
+
+    main ::deep .table {
+        background: white;
+    }
+
+        main ::deep .table th,
+        main ::deep .table td {
+            padding: 13px;
+        }

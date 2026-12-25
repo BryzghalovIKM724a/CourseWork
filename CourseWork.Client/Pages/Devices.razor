@@ -1,0 +1,213 @@
+﻿@page "/devices"
+@inject HttpClient Http
+
+<PageTitle>Пристрої</PageTitle>
+<h1 class="h3 mb-4">Пристрої</h1>
+
+@if (error != null)
+{
+    <p class="alert alert-danger" role="alert">@error</p>
+}
+
+@if (devices == null && error == null)
+{
+    <p>Завантаження пристроїв…</p>
+}
+
+@if (devices != null)
+{
+    <fieldset disabled="@busy">
+        <EditForm Model="input" OnValidSubmit="Save"
+                  class="bg-white border rounded-3 p-4 mb-4">
+
+            <DataAnnotationsValidator />
+
+            <label for="name" class="form-label">
+                Назва пристрою
+            </label>
+
+            <div class="d-flex flex-wrap gap-2">
+                <InputText id="name"
+                           class="form-control w-auto flex-grow-1"
+                           @bind-Value="input.Name"
+                           placeholder="Шумомір №2" />
+
+                <button type="submit"
+                        class="btn btn-success"
+                        disabled="@(deleteId != 0)">
+                    @(editId == 0 ? "Додати" : "Зберегти")
+                </button>
+
+                @if (editId != 0)
+                {
+                    <button type="button"
+                            class="btn btn-outline-secondary"
+                            @onclick="ResetForm">
+                        Скасувати
+                    </button>
+                }
+            </div>
+
+            <ValidationMessage For="() => input.Name" />
+        </EditForm>
+
+        @if (devices.Length == 0)
+        {
+            <p>Пристроїв поки немає.</p>
+        }
+
+        <ul class="list-group">
+            @foreach (var device in devices)
+            {
+                <li class="list-group-item d-flex flex-wrap align-items-center gap-2 p-3">
+
+                    <strong class="me-auto text-break">
+                        @device.Name
+                    </strong>
+
+                    @if (deleteId == device.Id)
+                    {
+                        <span>Видалити пристрій?</span>
+
+                        <button class="btn btn-sm btn-danger"
+                                @onclick="Delete">
+                            Так, видалити
+                        </button>
+
+                        <button class="btn btn-sm btn-outline-secondary"
+                                @onclick="() => deleteId = 0">
+                            Скасувати
+                        </button>
+                    }
+                    else if (editId == 0 && deleteId == 0)
+                    {
+                        <button class="btn btn-sm btn-outline-primary"
+                                @onclick="() => Edit(device)">
+                            Змінити
+                        </button>
+
+                        <button class="btn btn-sm btn-outline-danger"
+                                @onclick="() => { error = null; deleteId = device.Id; }">
+                            Видалити
+                        </button>
+                    }
+                </li>
+            }
+        </ul>
+    </fieldset>
+}
+
+@code {
+    private DeviceDto[]? devices;
+    private DeviceInputDto input = new();
+    private int editId;
+    private int deleteId;
+    private bool busy;
+    private string? error;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadDevices();
+    }
+
+    private async Task LoadDevices()
+    {
+        try
+        {
+            devices = await Http.GetFromJsonAsync<DeviceDto[]>(
+                "api/devices") ?? Array.Empty<DeviceDto>();
+        }
+        catch (HttpRequestException)
+        {
+            devices = null;
+            error = "Не вдалося отримати список пристроїв. Оновіть сторінку.";
+        }
+    }
+
+    private void Edit(DeviceDto device)
+    {
+        error = null;
+        editId = device.Id;
+
+        input = new DeviceInputDto
+        {
+            Name = device.Name
+        };
+    }
+
+    private void ResetForm()
+    {
+        error = null;
+        editId = 0;
+        input = new DeviceInputDto();
+    }
+
+    private async Task Save()
+    {
+        if (busy || deleteId != 0)
+        {
+            return;
+        }
+
+        busy = true;
+        error = null;
+
+        try
+        {
+            input.Name = input.Name.Trim();
+
+            using var response = editId == 0
+                ? await Http.PostAsJsonAsync("api/devices", input)
+                : await Http.PutAsJsonAsync($"api/devices/{editId}", input);
+
+            response.EnsureSuccessStatusCode();
+
+            ResetForm();
+            await LoadDevices();
+        }
+        catch (HttpRequestException)
+        {
+            error = "Не вдалося зберегти пристрій. Перевірте список і назву.";
+        }
+        finally
+        {
+            busy = false;
+        }
+    }
+
+    private async Task Delete()
+    {
+        if (busy || deleteId == 0)
+        {
+            return;
+        }
+
+        busy = true;
+        error = null;
+
+        try
+        {
+            using var response = await Http.DeleteAsync(
+                $"api/devices/{deleteId}");
+
+            if (response.StatusCode == System.Net.HttpStatusCode.Conflict)
+            {
+                error = "Пристрій має збережені вимірювання. Видалення неможливе.";
+                return;
+            }
+
+            response.EnsureSuccessStatusCode();
+
+            await LoadDevices();
+        }
+        catch (HttpRequestException)
+        {
+            error = "Не вдалося видалити пристрій. Оновіть сторінку.";
+        }
+        finally
+        {
+            deleteId = 0;
+            busy = false;
+        }
+    }
+}

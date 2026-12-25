@@ -1,0 +1,185 @@
+﻿@page "/history"
+@inject HttpClient Http
+
+<PageTitle>Історія вимірювань</PageTitle>
+<h1 class="h3 mb-4">Історія вимірювань</h1>
+
+@if (devices != null)
+{
+    <div class="d-flex flex-wrap align-items-center gap-3 bg-white border rounded-3 p-3 mb-3">
+
+        <label for="device">Пристрій</label>
+
+        <select id="device"
+                class="form-select w-auto"
+                disabled="@busy"
+                @bind="deviceId"
+                @bind:after="LoadHistory">
+
+            <option value="0">Усі пристрої</option>
+
+            @foreach (var device in devices)
+            {
+                <option value="@device.Id">@device.Name</option>
+            }
+        </select>
+
+        @if (!busy && error == null)
+        {
+            <span class="ms-auto">
+                Кількість записів — @measurements.Length
+            </span>
+        }
+    </div>
+}
+
+@if (busy)
+{
+    <p role="status">Завантаження…</p>
+}
+else if (error != null)
+{
+    <p class="alert alert-danger" role="alert">@error</p>
+
+    <button class="btn btn-outline-secondary"
+            @onclick="LoadHistory">
+        Оновити історію
+    </button>
+}
+else if (measurements.Length == 0)
+{
+    <p>Вимірювань поки немає.</p>
+}
+else
+{
+    <div class="table-responsive border rounded-3">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>Дата і час</th>
+                    <th>Пристрій</th>
+                    <th>Рівень шуму, дБ</th>
+                    <th>Категорія</th>
+                    <th>Дії</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var item in measurements)
+                {
+                    <tr>
+                        <td class="text-nowrap">
+                            @item.MeasuredAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm:ss")
+                        </td>
+
+                        <td>@item.DeviceName</td>
+                        <td>@item.LevelDb</td>
+                        <td>@item.Category</td>
+
+                        <td class="text-nowrap">
+                            @if (deleteId == item.Id)
+                            {
+                                <button class="btn btn-sm btn-danger"
+                                        @onclick="Delete">
+                                    Так, видалити
+                                </button>
+
+                                <button class="btn btn-sm btn-outline-secondary"
+                                        @onclick="() => deleteId = 0">
+                                    Скасувати
+                                </button>
+                            }
+                            else
+                            {
+                                <button class="btn btn-sm btn-outline-danger"
+                                        @onclick="() => deleteId = item.Id">
+                                    Видалити
+                                </button>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+
+@code {
+    private DeviceDto[]? devices;
+
+    private NoiseMeasurementDto[] measurements =
+        Array.Empty<NoiseMeasurementDto>();
+
+    private int deviceId;
+    private int deleteId;
+    private bool busy;
+    private string? error;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadHistory();
+    }
+
+    private async Task LoadHistory()
+    {
+        busy = true;
+        error = null;
+        deleteId = 0;
+
+        try
+        {
+            if (devices == null)
+            {
+                devices = await Http.GetFromJsonAsync<DeviceDto[]>(
+                    "api/devices");
+            }
+
+            string url = "api/measurements";
+
+            if (deviceId != 0)
+            {
+                url += $"?deviceId={deviceId}";
+            }
+
+            measurements = await Http.GetFromJsonAsync<NoiseMeasurementDto[]>(
+                url) ?? Array.Empty<NoiseMeasurementDto>();
+        }
+        catch (HttpRequestException)
+        {
+            error = "Не вдалося завантажити історію вимірювань.";
+        }
+        finally
+        {
+            busy = false;
+        }
+    }
+
+    private async Task Delete()
+    {
+        if (busy || deleteId == 0)
+        {
+            return;
+        }
+
+        busy = true;
+
+        try
+        {
+            using var response = await Http.DeleteAsync(
+                $"api/measurements/{deleteId}");
+
+            response.EnsureSuccessStatusCode();
+
+            await LoadHistory();
+        }
+        catch (HttpRequestException)
+        {
+            error = "Не вдалося видалити вимірювання.";
+        }
+        finally
+        {
+            deleteId = 0;
+            busy = false;
+        }
+    }
+}

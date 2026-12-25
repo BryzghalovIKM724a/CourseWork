@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="CourseWork.API/CourseWork.API.csproj" Id="e26c7c57-60cf-41bc-9e7c-0a4bab8bc42c" />
+  <Project Path="CourseWork.Application/CourseWork.Application.csproj" />
+  <Project Path="CourseWork.Client/CourseWork.Client.csproj" Id="26363252-17d9-4cbf-94da-a150f1b4c799" />
+  <Project Path="CourseWork.Core/CourseWork.Core.csproj" />
+  <Project Path="CourseWork.Infrastructure/CourseWork.Infrastructure.csproj" />
+  <Project Path="CourseWork.Tests/CourseWork.Tests.csproj" Id="92c1b7db-250c-4966-ac9e-2a8394a5b216" />
+</Solution>
